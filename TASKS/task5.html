@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>API Integration using JavaScript</title>
+<style>
+        body {
+            background-color: #eef7ff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        h1 {
+            color: darkblue;
+            font-size: 50px;
+        }
+        h2 {
+            color: #0066cc;
+            font-size: 35px;
+        }
+        p {
+            color: #333333;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+        img {
+            width: 450px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 15px 25px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+        button:hover {
+            background-color: darkblue;
+        }
+        #quote {
+            margin-top: 30px;
+            color: darkred;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+   <h1>🌐 API Integration Project</h1>
+    <h2>Interactive Website Development Tutorial</h2>
+     <p>
+        APIs help websites retrieve real-time information from the internet.
+        JavaScript can fetch and display data dynamically using APIs.
+    </p>
+     <p>
+        Click the button below to fetch a random motivational quote
+        from a public API.
+    </p>
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+         alt="API Integration Image">
+         <br><br>
+    <button onclick="getQuote()">
+        Get Random Quote will be displayed below
+    </button>
+<p id="quote"></p>
+ <script>
+    async function getQuote() {
+        document.getElementById("quote").innerHTML = "⏳ Fetching quote...";
+        try {
+            const response = await fetch("https://dummyjson.com/quotes/random");
+            const data = await response.json();
+            document.getElementById("quote").innerHTML =
+                "✨ " + data.quote;
+        } catch (error) {
+            document.getElementById("quote").innerHTML = "❌ Error fetching quote.";
+        }
+    }
+</script>
+</body>
+</html>

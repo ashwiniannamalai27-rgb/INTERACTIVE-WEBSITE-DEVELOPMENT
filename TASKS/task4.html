@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interactive Buttons using JavaScript</title>
+<style>
+        body {
+            background-color: #eef7ff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        h1 {
+            color: darkblue;
+            font-size: 50px;
+        }
+        h2 {
+            color: #0066cc;
+            font-size: 35px;
+        }
+        p {
+            color: #333333;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+        img {
+            width: 450px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin: 15px;
+            cursor: pointer;
+            color: white;
+        }
+        .green-btn {
+            background-color: green;
+        }
+        .blue-btn {
+            background-color: #0066cc;
+        }
+        .red-btn {
+            background-color: crimson;
+        }
+        #message {
+            font-size: 25px;
+            color: darkred;
+            margin-top: 20px;
+        }
+</style>
+</head>
+<body>
+
+    <h1>🎯 Interactive Website Development</h1>
+    <h2>Interactive Buttons using JavaScript</h2>
+    <p>
+        JavaScript helps make websites interactive and dynamic.
+        Buttons can perform actions when users click them.
+    </p>
+    <p>
+        This project demonstrates changing background colors,
+        displaying messages, and resetting the webpage.
+    </p>
+    <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931"
+         alt="Web Development">
+
+    <br><br>
+    <button class="green-btn" onclick="changeColor()">
+        Change Background when clicked
+    </button>
+    <button class="blue-btn" onclick="showMessage()">
+        Show Message when clicked
+    </button>
+    <button class="red-btn" onclick="resetPage()">
+        Reset Page when clicked
+    </button>
+    <p id="message"></p>
+    <script>
+        function changeColor() {
+        document.body.style.backgroundColor = "#d4ffd4";
+            document.getElementById("message").innerHTML =
+                    "🎉 Background Color Changed Successfully!";
+        
+       } 
+       function showMessage() {
+                document.getElementById("message").innerHTML =
+                "🎉 Welcome to Interactive Website Development!";
+     }
+
+         function resetPage() {
+            document.body.style.backgroundColor = "#eef7ff";
+            document.getElementById("message").innerHTML = "";
+        }
+         </script>
+
+</body>
+</html>

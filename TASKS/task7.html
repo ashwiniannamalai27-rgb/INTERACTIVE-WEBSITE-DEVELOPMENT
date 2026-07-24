@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Styling using Bootstrap</title>
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+    
+    <nav class="navbar navbar-dark bg-primary">
+
+        <div class="container-fluid">
+
+            <span class="navbar-brand mb-0 h1">
+                🌐 Interactive Website Development
+            </span>
+
+        </div>
+
+    </nav>
+   <div class="container mt-5">
+
+        <div class="card p-4 shadow">
+
+            <h1 class="text-primary text-center">
+                Styling using Bootstrap
+            </h1>
+
+            <p class="text-center fs-5">
+                Bootstrap is a popular CSS framework used
+                to create responsive and professional web pages.
+            </p>
+
+            <p class="text-center fs-5">
+                It provides ready-made components such as
+                buttons, cards, navigation bars, and layouts.
+            </p>
+
+            
+
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d"
+                 class="img-fluid rounded"
+                 alt="Bootstrap Styling">
+
+            
+
+            <div class="text-center mt-4">
+
+                <button class="btn btn-primary"
+                        onclick="showPrimary()">
+                    Primary
+                </button>
+
+                <button class="btn btn-success"
+                        onclick="showSuccess()">
+                    Success
+                </button>
+
+                <button class="btn btn-danger"
+                        onclick="showDanger()">
+                    Danger
+                </button>
+
+            </div>
+
+            <br>
+               <p id="message"
+               class="text-center fs-4">
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function showPrimary(){
+
+            document.getElementById("message").innerHTML =
+            "🔵 You clicked the Primary Button successfully.";
+
+        }
+
+        function showSuccess(){
+
+            document.getElementById("message").innerHTML =
+            "✅ You clicked the Success Button successfully.";
+
+        }
+
+        function showDanger(){
+
+            document.getElementById("message").innerHTML =
+            "❌ You clicked the Danger Button successfully.";
+
+        }
+
+    </script>
+</body>
+</html>

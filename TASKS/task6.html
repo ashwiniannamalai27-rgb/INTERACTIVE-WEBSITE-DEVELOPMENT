@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            width: 450px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #004aad;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .input-box input:focus {
+            border-color: #004aad;
+            outline: none;
+        }
+
+        .gender-box {
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #004aad;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #00337a;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Create Account</h1>
+        <p>Fill your details to register</p>
+
+        <form id="registerForm" onsubmit="return validateForm(event)">
+
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="input-box">
+                <label>Email ID</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="input-box">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter phone number">
+                <div class="error" id="phoneError"></div>
+            </div>
+
+            <div class="input-box">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="Enter your age">
+                <div class="error" id="ageError"></div>
+            </div>
+
+            <div class="input-box">
+                <label>Date of Birth</label>
+                <input type="date" id="dob">
+            </div>
+
+            <div class="input-box">
+                <label>Gender</label>
+
+                <div class="gender-box">
+                    <label><input type="radio" name="gender"> Male</label>
+                    <label><input type="radio" name="gender"> Female</label>
+                    <label><input type="radio" name="gender"> Other</label>
+                </div>
+
+                <div class="error" id="genderError"></div>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <div class="success" id="successMessage"></div>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function validateForm(event) {
+
+            event.preventDefault();
+
+            let valid = true;
+
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("phoneError").innerHTML = "";
+            document.getElementById("ageError").innerHTML = "";
+            document.getElementById("genderError").innerHTML = "";
+            document.getElementById("successMessage").innerHTML = "";
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let phone = document.getElementById("phone").value;
+            let age = document.getElementById("age").value;
+
+            if (name == "") {
+                document.getElementById("nameError").innerHTML = "Enter your name";
+                valid = false;
+            }
+
+            if (!email.includes("@")) {
+                document.getElementById("emailError").innerHTML = "Enter valid email";
+                valid = false;
+            }
+
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerHTML = "Password must be 6 characters";
+                valid = false;
+            }
+
+            if (phone.length != 10 || isNaN(phone)) {
+                document.getElementById("phoneError").innerHTML = "Enter valid phone number";
+                valid = false;
+            }
+
+            if (age <= 0 || age > 100) {
+                document.getElementById("ageError").innerHTML = "Enter valid age";
+                valid = false;
+            }
+
+            let gender = document.getElementsByName("gender");
+            let selected = false;
+
+            for (let i = 0; i < gender.length; i++) {
+                if (gender[i].checked) {
+                    selected = true;
+                }
+            }
+
+            if (!selected) {
+                document.getElementById("genderError").innerHTML = "Select gender";
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById("successMessage").innerHTML =
+                    "✅ Registration Successful!";
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>
